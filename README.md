@@ -4,11 +4,12 @@
 [![codecov](https://codecov.io/gh/WeiqiNs/NIVA/graph/badge.svg)](https://codecov.io/gh/WeiqiNs/NIVA)
 
 Clients each send one encrypted message. The server cannot read them, yet it rejects malformed inputs and sums the
-valid ones, and an analyst learns only the total: private aggregation with input validation, in one round.
+valid ones, and an analyst learns only the total: private aggregation with input validation, in one round, provided
+server and analyst do not collude.
 NIVA implements PEAR from [Non-Interactive Verifiable Aggregation](https://doi.org/10.56553/popets-2025-0171)
 (PoPETs 2025), where each client proves its input valid with a fully linear PCP from
 [RustFLPCP](https://github.com/WeiqiNs/RustFLPCP) and the server checks the proof through inner-product functional
-encryption keys, without decrypting.
+encryption keys.
 
 ## Highlights
 
@@ -22,6 +23,15 @@ encryption keys, without decrypting.
 - **Pure Rust:** a `parallel` feature, clippy pedantic, and a CI coverage gate that fails on any uncovered line.
 
 ## Quick start
+
+```toml
+[dependencies]
+niva = { git = "https://github.com/WeiqiNs/NIVA" }
+rust_flpcp = { git = "https://github.com/WeiqiNs/RustFLPCP", rev = "364baaa833273f59100ae3fb8ab5c2b69a6bd02c" }
+rand = "0.8"
+```
+
+Keep `rust_flpcp` at NIVA's revision: circuits from another one are a different crate.
 
 ```rust
 use niva::clt::{Clt, DISCRIMINANT_BITS};
@@ -67,17 +77,6 @@ class-group scheme and ring dimension 16384 for the lattice scheme, length 100. 
 
 The lattice scheme pays in size: its public key grows by 569 KB per vector coordinate, to 3 GB for `norm_bound`.
 `cargo run --example costs` prints the sizes per rule.
-
-## Using it
-
-```toml
-[dependencies]
-niva = { git = "https://github.com/WeiqiNs/NIVA" }
-rust_flpcp = { git = "https://github.com/WeiqiNs/RustFLPCP", rev = "364baaa833273f59100ae3fb8ab5c2b69a6bd02c" }
-rand = "0.8"
-```
-
-Pin the same `rust_flpcp` revision as NIVA, since circuits from another revision are a different crate.
 
 ## From the paper
 
