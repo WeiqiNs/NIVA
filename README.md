@@ -4,12 +4,12 @@
 [![codecov](https://codecov.io/gh/WeiqiNs/NIVA/graph/badge.svg)](https://codecov.io/gh/WeiqiNs/NIVA)
 
 Clients each send one encrypted message. The server cannot read them, yet it rejects malformed inputs and sums the
-valid ones, and an analyst learns only the total: private aggregation with input validation, in one round, as long as
-the server and the analyst do not collude.
+valid ones, and an analyst learns only the total: private aggregation with input validation, in one round, provided
+server and analyst do not collude.
 NIVA implements PEAR from [Non-Interactive Verifiable Aggregation](https://doi.org/10.56553/popets-2025-0171)
 (PoPETs 2025), where each client proves its input valid with a fully linear PCP from
 [RustFLPCP](https://github.com/WeiqiNs/RustFLPCP) and the server checks the proof through inner-product functional
-encryption keys, without decrypting.
+encryption keys.
 
 ## Highlights
 
